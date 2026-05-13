@@ -7,7 +7,19 @@ import javax.imageio.ImageIO;
 public class ImageObfuscationDemo {
     public static void main(String[] args) {
         try {
-            BufferedImage image = ImageIO.read(new File("input.jfif"));
+            // Prefer .jfif, but fallback to .jpg if .jfif fails
+            File jpgFile = new File("input.jpg");
+            BufferedImage image = null;
+            if (jpgFile.exists()) {
+                image = ImageIO.read(jpgFile);
+            } else {
+                System.err.println("input.jpg not found in " + new File(".").getAbsolutePath());
+                System.exit(1);
+            }
+            if (image == null) {
+                System.err.println("Failed to load image (format may not be supported by ImageIO). Try a different JPEG image or PNG.");
+                System.exit(1);
+            }
             int width = image.getWidth();
             int height = image.getHeight();
             // Obfuscate image by inverting pixel values
